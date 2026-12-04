@@ -35,6 +35,26 @@ Only registered offers with positive quality for every client can win. The contr
 
 The result describes the supplied preferences and registrations observed at negotiation time. Consumers provide offers and client preferences from their own application context.
 
+## StudioNet demonstration
+
+[Contract on StudioNet](https://explorer-studio.genlayer.com/address/0x1Cd205a28153aff123864EB8b5e052E840Ad45a3) · [Proof JSON](proofs/studionet.json) · [Deployment run](https://github.com/mahdidaawsh-commits/accept-relay/actions/runs/47298712926)
+
+Three clients negotiate across four offers. The sorted quality vectors use integer thousandths.
+
+| Offer | IANA registration | Sorted quality vector |
+| --- | --- | --- |
+| `image/avif` | Registered | `[300, 700, 900]` |
+| `image/png` | Registered | `[700, 800, 800]` |
+| `image/webp` | Registered | `[700, 700, 1000]` |
+| `image/x-genlayer-unregistered` | Absent | `[1000, 1000, 1000]` |
+
+PNG and WebP both satisfy a floor of `700`. PNG wins on the next score. The unregistered offer is excluded. At `701`, `resolve` returns an empty choice.
+
+| Finalized transaction | Agree votes |
+| --- | --- |
+| [Deployment](https://explorer-studio.genlayer.com/tx/0x2290baea79a2e0dcfb2101be500a2468718c7ebf5f3a79fcc0c298d32a55bd3b) | 3 of 5 |
+| [IANA negotiation](https://explorer-studio.genlayer.com/tx/0xa3874fe0e9a8f1e5d33618f38d97e86f2c38063fc3b7b80709a659036b332074) | 4 of 5 |
+
 ## Checks
 
 ```sh
@@ -45,3 +65,5 @@ python -m pytest tests/direct -q
 npm ci
 npm run preflight
 ```
+
+`npm run verify` checks the deployed source and finalized receipts, independently recomputes the decision against the current IANA registry, and reads both thresholds from the contract.

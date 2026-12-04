@@ -1,0 +1,139 @@
+{
+  "network": "studionet",
+  "revision": "03e1b942af8425309f64c3a8984e193eaec64e16",
+  "source_sha256": "edd14c7dd6136e1aa7a3b8bae9014258e274508c7d4729a7b0a8653408a5d069",
+  "transactions": [
+    {
+      "label": "deploy",
+      "sender": "0xdB237eBa688eEBc0b257b75B395bD17C6e6C0E9F",
+      "test_fee_deposit_wei": "25000000000002588",
+      "evm_hash": "0x2290baea79a2e0dcfb2101be500a2468718c7ebf5f3a79fcc0c298d32a55bd3b",
+      "hash": "0x2290baea79a2e0dcfb2101be500a2468718c7ebf5f3a79fcc0c298d32a55bd3b",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5
+    },
+    {
+      "label": "negotiate-iana-formats",
+      "sender": "0xC7Da7D3a86f0B395bb69F2935FB62Fe66Bd1e943",
+      "test_fee_deposit_wei": "150000000000002588",
+      "evm_hash": "0xa3874fe0e9a8f1e5d33618f38d97e86f2c38063fc3b7b80709a659036b332074",
+      "hash": "0xa3874fe0e9a8f1e5d33618f38d97e86f2c38063fc3b7b80709a659036b332074",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 4,
+      "votes": 5,
+      "record": {
+        "best": "image/png",
+        "candidates": [
+          {
+            "client_quality": [
+              300,
+              900,
+              700
+            ],
+            "leximin": [
+              300,
+              700,
+              900
+            ],
+            "media_type": "image/avif",
+            "registration": {
+              "reference": "[Alliance_for_Open_Media]; [Cyril_Concolato]",
+              "template": "image/avif"
+            }
+          },
+          {
+            "client_quality": [
+              700,
+              800,
+              800
+            ],
+            "leximin": [
+              700,
+              800,
+              800
+            ],
+            "media_type": "image/png",
+            "registration": {
+              "reference": "[W3C]; [PNG_WG]; [PNG]",
+              "template": "image/png"
+            }
+          },
+          {
+            "client_quality": [
+              700,
+              700,
+              1000
+            ],
+            "leximin": [
+              700,
+              700,
+              1000
+            ],
+            "media_type": "image/webp",
+            "registration": {
+              "reference": "[RFC 9649]",
+              "template": "image/webp"
+            }
+          },
+          {
+            "client_quality": [
+              1000,
+              1000,
+              1000
+            ],
+            "leximin": [
+              1000,
+              1000,
+              1000
+            ],
+            "media_type": "image/x-genlayer-unregistered",
+            "registration": null
+          }
+        ],
+        "id": "58e1c62c176fbbea1f1934a256788fe94513311bb801f808a273d7152f99af9a",
+        "maximum_common_floor": 700,
+        "preferences": [
+          {
+            "image/avif": 300,
+            "image/png": 700,
+            "image/webp": 700,
+            "image/x-genlayer-unregistered": 1000
+          },
+          {
+            "image/avif": 900,
+            "image/png": 800,
+            "image/webp": 700,
+            "image/x-genlayer-unregistered": 1000
+          },
+          {
+            "image/avif": 700,
+            "image/png": 800,
+            "image/webp": 1000,
+            "image/x-genlayer-unregistered": 1000
+          }
+        ],
+        "source": "https://www.iana.org/assignments/media-types/image.csv"
+      }
+    }
+  ],
+  "contract": "0x1Cd205a28153aff123864EB8b5e052E840Ad45a3",
+  "readback": {
+    "id": "58e1c62c176fbbea1f1934a256788fe94513311bb801f808a273d7152f99af9a",
+    "gates": [
+      {
+        "maximum_common_floor": 700,
+        "representation": "image/png",
+        "required_quality": 700
+      },
+      {
+        "maximum_common_floor": 700,
+        "representation": null,
+        "required_quality": 701
+      }
+    ],
+    "excluded_unregistered": "image/x-genlayer-unregistered"
+  }
+}
